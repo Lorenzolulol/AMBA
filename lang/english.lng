@@ -1,0 +1,12 @@
+##grflangid 0x01
+# This is the English language file
+
+# GRF name and description definitions
+STR_GRF_NAME        :AMBA: Absolutely Marvellous Buildings of {BLUE}Ar{WHITE}ge{YELLOW}n{WHITE}ti{BLUE}na {ORANGE}v1.0
+STR_GRF_DESCRIPTION :{ORANGE}Build your argentinian wonderland with this grf. 60+ unique tiles for all your argentinian needs {}{RED}Warranty void if used for Uruguay{}{ORANGE}{COPYRIGHT}2026 Lorenzolu{}License: GPL v2
+
+# building names
+STR_NAME_BUILDING  :Buildings
+STR_NAME_HOUSE     :Houses
+STR_NAME_COMMERCE     :Shops
+STR_NAME_TRANSRADIO: {BLUE}T{PURPLE}r{WHITE}a{PURPLE}n{BLUE}s{BLACK}radio builidng

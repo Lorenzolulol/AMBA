@@ -1,0 +1,12 @@
+##grflangid 0x04
+# This is the English language file
+
+# GRF name and description definitions
+STR_GRF_NAME        :AMBA: Edificios de {BLUE}Ar{WHITE}ge{YELLOW}n{WHITE}ti{BLUE}na {ORANGE}v1.0
+STR_GRF_DESCRIPTION :{ORANGE}Casas y edificios 100% argentos. Mas de 60 tiles unicos, inspirados mayormente en la ciudad de Buenos Aires y el conurbano bonaerense (Igual tranca que te funciona para casi cualquier ciudad del pais en la que no nieve). {}{RED}La garantia queda anulada si se usa para Uruguay {}{ORANGE}{COPYRIGHT}2026 Lorenzolu{}License: GPL v2
+
+# building names
+STR_NAME_BUILDING  :Edificios
+STR_NAME_HOUSE     :Casas
+STR_NAME_COMMERCE     :Comercios
+STR_NAME_TRANSRADIO: Edificio {BLUE}T{PURPLE}r{WHITE}a{PURPLE}n{BLUE}s{BLACK}radio 
