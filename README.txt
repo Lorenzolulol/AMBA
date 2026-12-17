@@ -58,63 +58,28 @@ None, this grf is flawless
 4 Frequently Asked Questions
 ----------------------------
 
-Q: Why is it that...?
-A: No reason.
-
-
+None (for now)
 
 ---------
 5 Credits
 ---------
 
 Drawn, coded and translated to english by Lorenzolu
-Special thanks to 2TallTyler, EmperorJake, DJ Le_Harv and Yozora for their help with the code.
+Special thanks to 2TallTyler, EmperorJake, DJ Le_Harv and Yozora for their help with the code (If you've helped me before and want to be featured here, please let me know)
 
 ---------------------
 7 Contact information
 ---------------------
 
-7.1 Bug reports
----------------
-Please report any bugs you find at
-  bug tracker: http://dev.openttdcoop.org/projects/<projectname>/issues
-  or forum topic: http://www.tt-forums.net/viewtopic.php?t=<00000>
-
-Always included a detailed description of the bug, preferrably with
-screenshot and savegame. Also state the exact game version you're using, 
-as well as the version of this NewGRF.
-
-If you have a savegame that includes NewGRFs not available on OpenTTD's 
-Online Content, then please try to reproduce the bug in a new game 
-which has all NewGRFs easily accessible.
-
-If you're using a patched version of the game, please try to reproduce
-the bug on an official game build. If you can't reproduce the bug, then
-don't report it here but in the forum topic of the patch(pack) instead.
-
-
-7.2 Other problems
-------------------
-If you have any problems using this NewGRF that are not covered in the 
-Frequently Asked Questions above, then you can ask your questions in the
-forum topic: http://www.tt-forums.net/viewtopic.php?t=<00000>
-
-
-7.3 General enquiries
----------------------
-
-If you have any queries that cannot be asked in the forum topic, then
-contact <username> via Private Message at www.tt-forums.net or send
-an email to <name> at <email address>.
-
-
+I'm on discord as Lorenzolu, ask me anything you want over there.
+Bug reports should be done on the official OpenTTD discord, on the appropiate development thread.
 
 ---------
 8 License
 ---------
 
-<name of the NewGRF> - <short description>
-Copyright (C) <year> <list of authors or team name>
+AMBA - Buildings of Argentina
+Copyright (C) 2026 Lorenzolu
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -136,13 +101,5 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 9 Obtaining the source
 ----------------------
 
-The source code can be obtained from the #openttdcoop DevZone
-via source browser:
-    http://dev.openttdcoop.org/projects/<projectname>/repository
-or via mercurial checkout:
-    hg clone http://hg.openttdcoop.org/<projectname>
-or via a source bundle download (releases only):
-    http://bundles.openttdcoop.org/<projectname>/
-
-How to build from source and the requirements for that are included 
-with the source in the file /docs/building_from_source.txt.
+The source code can be obtained on the project's GitHub repository:
+https://github.com/Lorenzolulol/AMBA
