@@ -1,0 +1,2281 @@
+grf {
+	grfid: "LL\BA\01";
+	name: string(STR_GRF_NAME);
+	desc: string(STR_GRF_DESCRIPTION);
+	version: 0;
+	min_compatible_version: 0;
+}
+
+cargotable {
+	PASS,		// Obviously
+	MAIL,		// Obviously
+	GOOD,		// Obviously
+	CASS,		// For Shops
+	EOIL,		// For Restaurants
+	FISH,		// For Restaurants
+	FOOD,		// For Stadiums
+	FRUT,		// For Shops
+	JAVA,		// For Restuarants
+	LVST,		// For Restaurants
+	BEER,		// for Stadiums, got to have beer
+	PETR,		// For Petrol Stations
+}
+
+disable_item(FEAT_HOUSES);
+
+//road check switches
+
+switch (FEAT_HOUSES, SELF, HasRoadAdjacentSW, nearby_tile_class(1,0) == TILE_CLASS_ROAD || nearby_tile_class(1,0) == TILE_CLASS_STATION) {return;}
+switch (FEAT_HOUSES, SELF, HasRoadAdjacentNE, nearby_tile_class(-1,0) == TILE_CLASS_ROAD || nearby_tile_class(-1,0) == TILE_CLASS_STATION) {return;}
+switch (FEAT_HOUSES, SELF, HasRoadAdjacentSE, nearby_tile_class(0,1) == TILE_CLASS_ROAD || nearby_tile_class(0,1) == TILE_CLASS_STATION) {return;}
+switch (FEAT_HOUSES, SELF, HasRoadAdjacentNW, nearby_tile_class(0,-1) == TILE_CLASS_ROAD || nearby_tile_class(0,-1) == TILE_CLASS_STATION) {return;}
+
+//secondary road check switches
+
+switch (FEAT_HOUSES, SELF, Building_face_SE, ((!HasRoadAdjacentSW() && !HasRoadAdjacentNE())||(HasRoadAdjacentNE() && HasRoadAdjacentSE()))) {return;}
+switch (FEAT_HOUSES, SELF, Building_face_SW, ((!HasRoadAdjacentSE() && !HasRoadAdjacentNW())||(HasRoadAdjacentNW() && HasRoadAdjacentSW()))) {return;}
+
+//Comercios suburbanos switches
+//func_pass_service sirve para esquinas tmb
+
+switch(FEAT_HOUSES, SELF, func_pass_service, (cargo_accepted_nearby_last_month(PASS) == 1 || cargo_accepted_nearby_this_month(PASS) == 1)) {return;}
+
+switch(FEAT_HOUSES,SELF, commerce_face_SE, (func_pass_service() == 1 && Building_face_SE() == 1)) {return;}
+switch(FEAT_HOUSES,SELF, commerce_face_SW, (func_pass_service() == 1 && Building_face_SE() == 1)) {return;}
+
+//Bajar la probabilidad de las esquinas un poco para lograr mas variedad
+
+//Casas
+
+
+spriteset (spriteset_casa1,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa1.png"){
+	[-31, -8]
+}
+
+ spritelayout sprite_casa1 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa1; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa1, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              1;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE, TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa1;
+            construction_check: Building_face_SW;
+		}
+}
+
+//Casa2
+
+spriteset (spriteset_casa2,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa2.png"){
+	[-33, -22]
+}
+
+ spritelayout sprite_casa2 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa2; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa2, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              2;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE, TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa2;
+		}
+}
+
+//Casa3
+
+
+spriteset (spriteset_casa3,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa3.png"){
+	[-31, -10]
+}
+
+ spritelayout sprite_casa3 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa3; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa3, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              3;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa3;
+            construction_check: Building_face_SW;
+		}
+}
+
+//Casa4
+spriteset (spriteset_casa4,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa4.png"){
+	[-31, -22]
+}
+
+ spritelayout sprite_casa4 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa4; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa4, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              4;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE, TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa4;
+            construction_check: Building_face_SE;
+		}
+}
+
+//casa5
+
+spriteset (spriteset_casa5,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa5.png"){
+	[-31, -20]
+}
+
+ spritelayout sprite_casa5 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa5; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa5, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              5;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE, TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa5;
+            construction_check: Building_face_SW;
+		}
+}
+
+spriteset (spriteset_casa6,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa6.png"){
+	[-31, -6]
+}
+
+ spritelayout sprite_casa6 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa6; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa6, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              6;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa6;
+            construction_check: Building_face_SE;
+		}
+}
+
+//Casa 7
+
+spriteset (spriteset_casa7,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa7.png"){
+	[-31, -14]
+}
+
+ spritelayout sprite_casa7 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa7; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa7, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              9;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE,TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa7;
+            construction_check: Building_face_SW;
+		}
+}
+
+//casa8
+
+spriteset (spriteset_casa8,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa8.png"){
+	[-32, -19]
+}
+
+ spritelayout sprite_casa8 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa8; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa8, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              9;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2],[GOOD, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE, TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa8;
+		}
+}
+
+//Casa9
+
+spriteset (spriteset_casa9,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa9.png"){
+	[-31, -9]
+}
+
+ spritelayout sprite_casa9 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa9; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa9, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              9;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE, TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa9;
+            construction_check: Building_face_SW;
+		}
+}
+
+//casa10
+
+spriteset (spriteset_casa10,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa10.png"){
+	[-32, -12]
+}
+
+ spritelayout sprite_casa10 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa10; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa10, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              10;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa10;
+            construction_check: Building_face_SE;
+		}
+}
+
+//Casa11
+
+spriteset (spriteset_casa11,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa11.png"){
+	[-31, -9]
+}
+
+ spritelayout sprite_casa11 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa11; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa11, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              11;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa11;
+            construction_check: Building_face_SW;
+		}
+}
+
+//casa12
+
+spriteset (spriteset_casa12,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa12.png"){
+	[-31, -7]
+}
+
+ spritelayout sprite_casa12 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa12; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa12, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              12;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa12;
+            construction_check: Building_face_SW;
+		}
+}
+
+//casa13
+
+spriteset (spriteset_casa13,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa13.png"){
+	[-31, -7]
+}
+
+ spritelayout sprite_casa13 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa13; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa13, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              13;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa13;
+            construction_check: Building_face_SW;
+		}
+}
+
+//casa14
+
+spriteset (spriteset_casa14,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa14.png"){
+	[-32, -9]
+}
+
+ spritelayout sprite_casa14 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa14; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa14, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa14;
+            construction_check: Building_face_SW;
+		}
+}
+
+//casa15
+
+spriteset (spriteset_casa15,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa15.png"){
+	[-31, -8]
+}
+
+ spritelayout sprite_casa15 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa15; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa15, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              15;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [(ALL_TOWNZONES & ~bitmask(TOWNZONE_EDGE)), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa15;
+            construction_check: Building_face_SW;
+		}
+}
+
+//casa16
+
+spriteset (spriteset_casa16,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa16.png"){
+	[-31, -7]
+}
+
+ spritelayout sprite_casa16 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa16; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa16, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE, TOWNZONE_INNER_SUBURB, TOWNZONE_OUTER_SUBURB,TOWNZONE_OUTSKIRT), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa16;
+            construction_check: Building_face_SE;
+		}
+}
+
+//casa17
+
+spriteset (spriteset_casa17,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa17.png"){
+	[-46, -67]
+}
+
+ spritelayout sprite_casa17 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa17; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa17, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_OUTSKIRT), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa17;
+		}
+}
+
+//casa18
+
+spriteset (spriteset_casa18,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa18.png"){
+	[-52, -59]
+}
+
+ spritelayout sprite_casa18 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa18; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa18, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa18;
+            construction_check: Building_face_SE;
+		}
+}
+
+//casa19
+
+spriteset (spriteset_casa19,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa19.png"){
+	[-44, -62]
+}
+
+ spritelayout sprite_casa19 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa19; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa19, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa19;
+            construction_check: Building_face_SW;
+		}
+}
+
+//casa 20 
+
+spriteset (spriteset_casa20,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa20.png"){
+	[-50, -67]
+}
+
+ spritelayout sprite_casa20 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa20; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa20, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2],[GOOD, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa20;
+		}
+}
+
+//casa 21
+
+spriteset (spriteset_casa21,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa21.png"){
+	[-50, -65]
+}
+
+ spritelayout sprite_casa21 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa21; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa21, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa21;
+            construction_check: Building_face_SE;
+		}
+}
+
+//casa22
+
+spriteset (spriteset_casa22,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa22.png"){
+	[-51, -62]
+}
+
+ spritelayout sprite_casa22 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa22; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa22, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa22;
+            construction_check: Building_face_SE;
+		}
+}
+
+//casa23
+
+spriteset (spriteset_casa23,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa23.png"){
+	[-52, -60]
+}
+
+ spritelayout sprite_casa23 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa23; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa23, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_EDGE,TOWNZONE_OUTSKIRT), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa23;
+            construction_check: Building_face_SW;
+		}
+}
+
+//Casa24
+
+spriteset (spriteset_casa24,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa24.png"){
+	[-50, -69]
+}
+
+ spritelayout sprite_casa24 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa24; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa24, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa24;
+		}
+}
+
+//casa25
+
+spriteset (spriteset_casa25,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa25.png"){
+	[-50, -68]
+}
+
+ spritelayout sprite_casa25 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa25; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa25, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa25;
+		}
+}
+
+//casa26
+
+spriteset (spriteset_casa26,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa26.png"){
+	[-31, -13]
+}
+
+ spritelayout sprite_casa26 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa26; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa26, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_OUTSKIRT), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa26;
+            construction_check: Building_face_SE;
+
+		}
+}
+
+//casa27
+
+spriteset (spriteset_casa27,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Casa27.png"){
+	[-31, -8]
+}
+
+ spritelayout sprite_casa27 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_casa27; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, casa27, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_HOUSE);
+            population:              20;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_OUTSKIRT), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_casa27;
+            construction_check: Building_face_SE;
+
+		}
+}
+
+//Comercios suburbanos
+
+//Comercio 1
+
+spriteset (spriteset_comercio1,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Comercio1.png"){
+	[-32, -5]
+}
+
+ spritelayout sprite_comercio1 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_comercio1; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, comercio1, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_COMMERCE);
+            population:              30;
+            accepted_cargos:         [[PASS, 4],[MAIL, 8],[GOOD, 6]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_EDGE,TOWNZONE_OUTSKIRT), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_comercio1;
+            construction_check: commerce_face_SW;
+		}
+}
+
+//comercio2
+
+spriteset (spriteset_comercio2,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Comercio2.png"){
+	[-32, -6]
+}
+
+ spritelayout sprite_comercio2 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_comercio2; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, comercio2, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_COMMERCE);
+            population:              30;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_EDGE,TOWNZONE_OUTSKIRT), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_comercio2;
+            construction_check: func_pass_service;
+		}
+}
+
+//comercio3
+
+spriteset (spriteset_comercio3,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/Comercio3.png"){
+	[-31, -69]
+}
+
+ spritelayout sprite_comercio3 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_comercio3; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, comercio3, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              14;
+            name:                    string(STR_NAME_COMMERCE);
+            population:              30;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_EDGE,TOWNZONE_OUTSKIRT), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_comercio3;
+            construction_check: commerce_face_SE;
+		}
+}
+
+
+
+
+
+//edificios
+spriteset (spriteset_edificio1,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio1.png"){
+	[-30, -62]
+}
+
+ spritelayout sprite_edificio1 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio1; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio1, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              15;
+            name:                    string(STR_NAME_BUILDING);
+            population:              100;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2],[GOOD, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE, TOWNZONE_INNER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio1;
+            construction_check: Building_face_SE;
+		}
+}
+
+//edificio 2
+
+spriteset (spriteset_edificio2,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio2.png"){
+	[-33, -45]
+}
+
+ spritelayout sprite_edificio2 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio2; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio2, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              16;
+            name:                    string(STR_NAME_BUILDING);
+            population:              80;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2],[GOOD, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE, TOWNZONE_INNER_SUBURB, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio2;
+		}
+}
+
+//edificio 3
+
+spriteset (spriteset_edificio3,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio3.png"){
+	[-31, -34]
+}
+
+ spritelayout sprite_edificio3 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio3; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio3, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              17;
+            name:                    string(STR_NAME_BUILDING);
+            population:              40;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2],[GOOD, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE, TOWNZONE_INNER_SUBURB, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio3;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio 4
+
+spriteset (spriteset_edificio4,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio4.png"){
+	[-31, -85]
+}
+
+ spritelayout sprite_edificio4 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio4; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio4, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              18;
+            name:                    string(STR_NAME_BUILDING);
+            population:              140;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2],[GOOD, 4],[FOOD,4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_INNER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio4;
+		}
+}
+
+//edificio 5
+
+spriteset (spriteset_edificio5,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio5.png"){
+	[-32, -46]
+}
+
+ spritelayout sprite_edificio5 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio5; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio5, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              19;
+            name:                    string(STR_NAME_BUILDING);
+            population:              80;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2],[GOOD, 4],[FOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE, TOWNZONE_INNER_SUBURB, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio5;
+		}
+}
+
+//edificio 6
+
+spriteset (spriteset_edificio6,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio6.png"){
+	[-31, -30]
+}
+
+ spritelayout sprite_edificio6 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio6; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio6, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              40;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE, TOWNZONE_INNER_SUBURB, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio6;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio 7
+
+spriteset (spriteset_edificio7,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio7.png"){
+	[-48, -59]
+}
+
+ spritelayout sprite_edificio7 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio7; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio7, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              40;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE, TOWNZONE_INNER_SUBURB, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio7;
+            construction_check: Building_face_SE;
+		}
+}
+
+//edificio 8
+
+spriteset (spriteset_edificio8,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio8.png"){
+	[-31, -27]
+}
+
+ spritelayout sprite_edificio8 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio8; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio8, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              40;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_INNER_SUBURB, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio8;
+            construction_check: Building_face_SE;
+		}
+}
+
+//edificio 9
+
+spriteset (spriteset_edificio9,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio9.png"){
+	[-31, -65]
+}
+
+ spritelayout sprite_edificio9 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio9; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio9, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              140;
+            accepted_cargos:         [[PASS, 4],[MAIL, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio9;
+            construction_check: Building_face_SE;
+		}
+}
+
+//edificio 10
+
+spriteset (spriteset_edificio10,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio10.png"){
+	[-31, -76]
+}
+
+ spritelayout sprite_edificio10 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio10; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 16;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio10, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              140;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio10;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio11
+
+spriteset (spriteset_edificio11,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio11.png"){
+	[-31, -203]
+}
+
+ spritelayout sprite_edificio11 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio11; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 168;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio11, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              250;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 8]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             1;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio11;
+		}
+}
+
+//edificio12
+
+spriteset (spriteset_edificio12,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio12.png"){
+	[-32, -76]
+}
+
+ spritelayout sprite_edificio12 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio12; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 100;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio12, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              100;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4],[FOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE, TOWNZONE_INNER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio12;
+		}
+}
+
+
+//edificio13
+
+spriteset (spriteset_edificio13,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio13.png"){
+	[-31, -19]
+}
+
+ spritelayout sprite_edificio13 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio13; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 100;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio13, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              40;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio13;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio14
+
+spriteset (spriteset_edificio14,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio14.png"){
+	[-31, -64]
+}
+
+ spritelayout sprite_edificio14 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio14; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio14, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              80;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4],[FOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio14;
+		}
+}
+
+
+//edificio15
+
+spriteset (spriteset_edificio15,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio15.png"){
+	[-34, -85]
+}
+
+ spritelayout sprite_edificio15 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio15; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio15, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              80;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_INNER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio15;
+		}
+}
+
+
+//edificio16
+
+spriteset (spriteset_edificio16,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio16.png"){
+	[-47, -66]
+}
+
+ spritelayout sprite_edificio16 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio16; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio16, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              80;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_INNER_SUBURB, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio16;
+		}
+}
+
+//edificio17
+
+spriteset (spriteset_edificio17a,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio17a.png"){
+	[-32, -154]
+}
+
+spriteset (spriteset_edificio17b,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio17b.png"){
+	[-36, -144]
+}
+
+spritelayout sprite_edificio17a {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio17a; 
+ 		xextent: 16;
+ 		zextent: 140;
+ 	}
+ }
+
+ spritelayout sprite_edificio17b {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio17b; 
+ 		xextent: 16;
+ 		zextent: 140;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio17, -1, HOUSE_SIZE_1X2){
+        property {
+            substitute:              66;
+            name:                    string(STR_NAME_BUILDING);
+            population:              200;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_INNER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics{
+            graphics_north:                 sprite_edificio17a;
+            graphics_east:                 sprite_edificio17b;
+		}
+}
+
+//edificio18
+
+spriteset (spriteset_edificio18,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio18.png"){
+	[-50, -65]
+}
+
+ spritelayout sprite_edificio18 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio18; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio18, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              80;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_INNER_SUBURB, TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio18;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio19
+
+spriteset (spriteset_edificio19,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio19.png"){
+	[-48, -59]
+}
+
+ spritelayout sprite_edificio19 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio19; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio19, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              40;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_CENTRE, TOWNZONE_INNER_SUBURB, TOWNZONE_EDGE,TOWNZONE_OUTSKIRT), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio19;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio20
+spriteset (spriteset_edificio20,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio20.png"){
+	[-46, -93]
+}
+
+ spritelayout sprite_edificio20 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio20; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio20, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              100;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 2]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_OUTER_SUBURB,TOWNZONE_OUTSKIRT,TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio20;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio21
+
+spriteset (spriteset_edificio21,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio21.png"){
+	[-51, -144]
+}
+
+ spritelayout sprite_edificio21 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio21; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio21, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              100;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [ALL_TOWNZONES & ~bitmask(TOWNZONE_OUTER_SUBURB,TOWNZONE_OUTSKIRT,TOWNZONE_EDGE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio21;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio22
+
+spriteset (spriteset_edificio22,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio22.png"){
+	[-52, -128]
+}
+
+ spritelayout sprite_edificio22 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio22; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio22, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              60;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio22;
+            construction_check: Building_face_SE;
+		}
+}
+
+//edifico23
+
+spriteset (spriteset_edificio23,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio23.png"){
+	[-50, -103]
+}
+
+ spritelayout sprite_edificio23 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio23; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio23, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              80;
+            accepted_cargos:         [[PASS, 4],[MAIL, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_INNER_SUBURB,TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio23;
+		}
+}
+
+//edificio24
+
+spriteset (spriteset_edificio24,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio24.png"){
+	[-49, -128]
+}
+
+ spritelayout sprite_edificio24 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio24; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio24, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              120;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio24;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio25
+
+spriteset (spriteset_edificio25,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio25.png"){
+	[-46, -124]
+}
+
+ spritelayout sprite_edificio25 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio25; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio25, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              140;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE,TOWNZONE_INNER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio25;
+            construction_check: Building_face_SE;
+		}
+}
+
+//edificio 26
+
+spriteset (spriteset_edificio26,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio26.png"){
+	[-51, -107]
+}
+
+ spritelayout sprite_edificio26 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio26; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio26, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              160;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio26;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio27
+
+spriteset (spriteset_edificio27,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio27.png"){
+	[-53, -107]
+}
+
+ spritelayout sprite_edificio27 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio27; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio27, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              160;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4],[FOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             3;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio27;
+		}
+}
+
+//edificio28
+
+spriteset (spriteset_edificio28,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio28.png"){
+	[-48, -108]
+}
+
+ spritelayout sprite_edificio28 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio28; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio28, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              160;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_INNER_SUBURB,TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio28;
+            construction_check: Building_face_SW;
+		}
+}
+
+//edificio29
+
+spriteset (spriteset_edificio29,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio29.png"){
+	[-48, -88]
+}
+
+ spritelayout sprite_edificio29 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio29; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio29, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              100;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_INNER_SUBURB,TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio29;
+            construction_check: Building_face_SE;
+		}
+}
+
+//edificio30
+
+spriteset (spriteset_edificio30,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio30.png"){
+	[-52, -109]
+}
+
+ spritelayout sprite_edificio30 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio30; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio30, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              120;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio30;
+            construction_check: Building_face_SE;
+		}
+}
+
+//edificio31
+
+spriteset (spriteset_edificio31,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio31.png"){
+	[-49, -89]
+}
+
+ spritelayout sprite_edificio31 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio31; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 120;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio31, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_BUILDING);
+            population:              80;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             5;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_OUTER_SUBURB), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio31;
+            construction_check: Building_face_SE;
+		}
+}
+
+//edificio32
+
+spriteset (spriteset_edificio32,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP, "sprites/edificio32.png"){
+	[-31, -109]
+}
+
+ spritelayout sprite_edificio32 {
+ 	ground { sprite: GROUNDSPRITE_CONCRETE; }
+ 	building {
+ 		sprite: spriteset_edificio32; 
+ 		xoffset: 0x0;
+ 		xextent: 16;
+ 		zextent: 180;
+ 	}
+ }
+
+item(FEAT_HOUSES, edificio32, -1, HOUSE_SIZE_1X1){
+        property {
+            substitute:              24;
+            name:                    string(STR_NAME_TRANSRADIO);
+            population:              80;
+            accepted_cargos:         [[PASS, 8],[MAIL, 8],[GOOD, 4]];
+            local_authority_impact:  80;
+            removal_cost_multiplier: 80;
+            probability:             1;
+            years_available:         [0,0xFFFF];
+            minimum_lifetime:        5;
+            availability_mask:       [bitmask(TOWNZONE_CENTRE), ALL_CLIMATES | bitmask(ABOVE_SNOWLINE)];
+            building_class:          0;
+        }
+        graphics {
+            default:                 sprite_edificio32;
+		}
+}
